@@ -1,9 +1,19 @@
 {
   "name": "kyklos",
-  "version": "0.0.2",
+  "displayName": "Kyklos",
+  "version": "0.0.3",
   "description": "Kyklos — the unified cycle of learning and production. Three profiles sharing one trunk: Elasis (swift), Anabasis (production refinement), Organon (knowledge refinement).",
   "author": {
     "name": "Christian Lemer",
     "url": "https://github.com/ChristianLemer"
-  }
+  },
+  "homepage": "https://github.com/ChristianLemer/tekton",
+  "repository": "https://github.com/ChristianLemer/tekton",
+  "license": "MIT",
+  "keywords": [
+    "methodology",
+    "knowledge",
+    "production",
+    "cycle"
+  ]
 }

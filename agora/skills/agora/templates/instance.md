@@ -14,10 +14,10 @@ One line per installable whole. PACKAGE assembles each unit in `<apparatus>/<uni
 
 | Unit | System | Destination | Carrier |
 |---|---|---|---|
-| `<unit>` | `<system file in Agora's SYSTEMS/>` | `<destination, as the channels below name it>` | yes / no |
+| `<unit>` | `<system file in Agora's SYSTEMS/>`, `<another, when the unit targets several>` | `<destination, as the channels below name it>` | yes / no |
 | `<unit>` | `<system file in Agora's SYSTEMS/>` | `this corpus` | yes / no |
 
-A unit more is a line more: decided at review, with the user. The catalogue of each channel is generated from this table — the units of that channel's destination, and they only — never written at the destination. A unit whose destination is `this corpus` serves the corpus that produces it — the workshop's tool rather than its product: it enters no catalogue, and DEPLOY installs it in the working copy, as the system file says.
+A unit more is a line more: decided at review, with the user. A unit that targets several systems names each system file; it stays one folder and one number. The catalogue of each channel, for a system that reads one, is generated from this table — the units of that channel's destination, and they only — never written at the destination. A unit whose destination is `this corpus` serves the corpus that produces it — the workshop's tool rather than its product: it enters no catalogue, and DEPLOY installs it in the working copy, as the system file says.
 
 **Folders** — where the pieces are and where the apparatus is, relative to this file. The defaults are the template's; a corpus may name others, and everything that reads the corpus takes them from here.
 
@@ -26,13 +26,13 @@ A unit more is a line more: decided at review, with the user. The catalogue of e
 | pieces | `1. Corpus/` |
 | apparatus | `2. Apparatus/` |
 
-**Channels** — per destination, each catalogue it serves, and to whom. The only place a channel is written: neither a unit's number nor its name repeats it. A destination is reached as the system file says — a variable, never a machine path.
+**Channels** — per destination, each head that carries it, whom it serves, and the catalogue name a system that reads one finds there. The only place a channel is written: neither a unit's number nor its name repeats it. A destination is reached as the system file says — a variable, never a machine path.
 
-| Destination | Catalogue | Head | Serves |
+| Destination | Head | Serves | Catalogue |
 |---|---|---|---|
-| `<destination>` | `<catalogue name>` | `<the head that serves it>` | a few — trial |
-| `<destination>` | `<catalogue name>` | `<the head that serves it>` | all |
-| `this corpus` | — | — | this corpus |
+| `<destination>` | `<the head that serves it>` | a few — trial | `<catalogue name>` |
+| `<destination>` | `<the head that serves it>` | all | `<catalogue name>` |
+| `this corpus` | — | this corpus | — |
 
 **Destination files** — what the destination holds that derives from no piece, and where its source sits: in `0. Colophon/`, beside this file. Filed there, they never apply to the corpus itself.
 
@@ -58,12 +58,10 @@ REVIEW proposes it from what the deliverables say of their neighbours — what a
 
 Per unit: a **rule** that names a property (« every grammar of these families ») *or* a **list** that names the pieces; and what the unit adds beyond the rule (a persona, a guardian). A rule by families resolves through the places of the pieces' folder, each recognised by its name. No order here: it derives from *Reading order*.
 
-At most one unit per destination adds a persona that holds the main thread — present from the first reply, its essence injected at session start; the other personas are dispatched beside it. PACKAGE stops if two units of one destination claim it.
-
 ### `<unit>`
 
 - **Rule:** `<property>` — or — **List:** `<piece>`, `<piece>`
-- **Adds:** `<what the unit's purpose requires in its own right>` — and, for a persona, whether it holds the main thread
+- **Adds:** `<what the unit's purpose requires in its own right>` — and, for a persona, whether it holds the main thread, in these words — *it holds the main thread*, or *it does not hold the main thread*: PACKAGE stops on a persona whose composition does not say
 - **Injects:** `<for a carrier: its grammars, at session start — or nothing>` — whether the grammars are in the context before the first reply, or skills the model loads; absent means nothing
 
 ## Pauses

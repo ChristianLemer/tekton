@@ -4,7 +4,7 @@
 
 > **A rendering, not a source.** PACKAGE writes this from the instance and the deliverable as they stand. Regenerate rather than edit.
 >
-> Rendered at corpus revision `aa3904b` · one method, one skill · composition by list: Prosopon
+> Rendered at corpus revision `bb644cd` · one method, one skill · composition by list: Prosopon
 
 ---
 
@@ -21,11 +21,23 @@ The `description:` of each skill derives from its own `ABOUT.md`, compressed by 
 ## Not carried
 
 - `ABOUT.md` — consumed for the description, never carried.
-- `README.md` — the deliverable's own hub; the system has no place for it.
+- `README.md` — the deliverable's own hub; no system has a place for it.
 
 ## No persona
 
 Bare skills: the composition adds nothing.
+
+---
+
+*What follows is said by each system this unit targets: what it adds to the unit, what it does with it, and what it cannot execute.*
+
+## Claude Code — a plugin of bare skills
+
+Its manifest `.claude-plugin/plugin.json` is generated. Nothing else is added: no agent, no hook. The system reads the descriptions at every turn and opens a skill when one triggers.
+
+## Antigravity — a plugin of bare skills
+
+Its manifest `.antigravity-plugin/plugin.json` is generated. Nothing else is added: no rule, no hook, no agent. Installed for a user, each skill is named `<unit>:<skill>`; copied into a project, it loses the prefix.
 
 ---
 

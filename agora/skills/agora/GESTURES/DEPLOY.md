@@ -17,8 +17,8 @@ Put into service what PACKAGE assembled and left inspectable — nothing more. T
 
 - The apparatus — the units with their inventories, and everything else the destination holds
 - The channel the review chose for each version that leaves
-- The system file — how the destination and each channel are reached, what transport does and does not do, what precedes putting into service
-- The destination, reached as the system file says: a variable with a default, never a machine path
+- The system files of the units' systems — how the destination and each channel are reached, what transport does and does not do, what precedes putting into service
+- The destination, reached as the system files say: a variable with a default, never a machine path
 
 ## Output
 
@@ -26,7 +26,7 @@ The channel's destination aligned with the apparatus. A report of what was added
 
 ## Sequence
 
-1. **Check the destination.** Is it the channel the review chose, as the system file says a channel is reached? Is it clean — nothing modified, nothing pending? A destination with work in progress is not aligned over: stop, and say what is there.
+1. **Check the destination.** Is it the channel the review chose, as the system files say a channel is reached? Is it clean — nothing modified, nothing pending? A destination with work in progress is not aligned over: stop, and say what is there.
 2. **Compare**, four things in this order: in the apparatus and absent from the destination; at the destination and absent from the apparatus; present on both sides and different; and the number. Report — this is the dry run, and it is the default.
 3. **Refuse a stale number.** If contents differ and the number in the apparatus equals a number already served — in this channel or in any other — stop: PACKAGE must set the level first. A served number is consumed.
 4. **Align** — only with the explicit flag. Complete copy, with deletion of what the apparatus no longer carries — of what version control tracks; what it ignores is never touched. Never a pointer or a link.

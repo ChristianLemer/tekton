@@ -1,0 +1,11 @@
+{
+  "chiron": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "node antigravity/session-start.js kentauros dialektike genesis praxis aisthesis",
+        "timeout": 5
+      }
+    ]
+  }
+}

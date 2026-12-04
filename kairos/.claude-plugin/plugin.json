@@ -1,9 +1,19 @@
 {
   "name": "kairos",
-  "version": "0.0.4",
+  "displayName": "Kairos",
+  "version": "0.0.5",
   "description": "Kairos — an attention allocation system held by an AI guardian. Partitions, balance, inflections, backlog, journal; three task natures and nine gestures.",
   "author": {
     "name": "Christian Lemer",
     "url": "https://github.com/ChristianLemer"
-  }
+  },
+  "homepage": "https://github.com/ChristianLemer/tekton",
+  "repository": "https://github.com/ChristianLemer/tekton",
+  "license": "MIT",
+  "keywords": [
+    "attention",
+    "planning",
+    "guardian",
+    "backlog"
+  ]
 }
