@@ -4,7 +4,7 @@
 
 > **A rendering, not a source.** PACKAGE writes this from the instance and the deliverable as they stand. Regenerate rather than edit.
 >
-> Rendered at corpus revision `bb644cd` · one method, one skill · composition by list: Agora
+> Rendered at corpus revision `1556834` · one method, one skill · composition by list: Agora
 
 ---
 
@@ -38,6 +38,12 @@ Its manifest `.claude-plugin/plugin.json` is generated. Nothing else is added: n
 ## Antigravity — a plugin of bare skills
 
 Its manifest `.antigravity-plugin/plugin.json` is generated. Nothing else is added: no rule, no hook, no agent. Installed for a user, each skill is named `<unit>:<skill>`; copied into a project, it loses the prefix.
+
+## OpenCode — a plugin that registers its skills
+
+Under this system a plugin is code: `package.json` is generated — the unit's name, its number, the entry point; `opencode/plugin.mjs` is this system's code, copied as-is, the same in every unit; `opencode/unit.json` tells it what the unit carries. Each skill is registered as `agora:<skill>`. Nothing is added to the system prompt, and no agent is registered.
+
+**Limits.** No validator: the code is loaded once at packaging, outside the system. A new version is served at the second launch after the head moves. An error thrown while the code registers may disable the unit; what the user then sees is not measured. A move to a new number is not said.
 
 ---
 

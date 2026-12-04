@@ -1,0 +1,19 @@
+{
+  "unit": "chiron",
+  "version": "0.0.16",
+  "shape": "carrier",
+  "skills": [
+    "kentauros",
+    "dialektike",
+    "genesis",
+    "praxis",
+    "aisthesis"
+  ],
+  "inject": [
+    "kentauros",
+    "dialektike",
+    "genesis",
+    "praxis",
+    "aisthesis"
+  ]
+}

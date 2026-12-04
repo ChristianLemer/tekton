@@ -4,7 +4,7 @@
 
 Most thinking about working with an AI ends up as an article you read once and forget. Tekton packages it instead: install a plugin, and the agent actually works that way — from its first message, in every session, without being reminded.
 
-Five plugins, for two systems: **Claude Code** and **Antigravity**. **Chiron** is the one to start with.
+Five plugins, for three systems: **Claude Code**, **Antigravity** and **OpenCode**. **Chiron** is the one to start with.
 
 Under Claude Code:
 
@@ -19,7 +19,13 @@ Under Antigravity:
 agy plugin install https://github.com/ChristianLemer/tekton/tree/main/chiron
 ```
 
-Start a new session. Under Claude Code it opens with Chiron's card — the version it runs and the channel it came from —, then a greeting in its own voice and an offer derived from what is actually loaded. Under Antigravity nothing is displayed at start: say hello, and Chiron answers under its own name. Either way, not an assistant waiting for instructions: a peer that already knows how it works with you.
+Under OpenCode, one line in the `plugins` of your configuration — `~/.config/opencode/opencode.json`:
+
+```json
+{ "plugins": ["git+https://github.com/ChristianLemer/tekton#main::path:chiron"] }
+```
+
+Start a new session. Under Claude Code it opens with Chiron's card — the version it runs and the channel it came from —, then a greeting in its own voice and an offer derived from what is actually loaded. Under Antigravity and OpenCode nothing is displayed at start: say hello, and Chiron answers under its own name. Either way, not an assistant waiting for instructions: a peer that already knows how it works with you.
 
 ---
 
@@ -47,7 +53,7 @@ It carries five grammars, in the order the corpus reads them — each one presup
 | 4 | **Praxis** | Workspaces that act. A gesture has an anatomy; naming it beats remembering it. Impossible without Genesis. |
 | 5 | **Aisthesis** | Readability. Density, rhythm, and when prose beats a table. After the two before it. |
 
-All five are in the session's context before the first reply. Each is also a skill you can pull up on its own — `/chiron:genesis` under Claude Code, `chiron:genesis` under Antigravity — whether or not you want the full companion.
+All five are in the session's context before the first reply. Each is also a skill you can pull up on its own — `/chiron:genesis` under Claude Code, `chiron:genesis` under Antigravity and OpenCode — whether or not you want the full companion.
 
 **The posture is the point.** Chiron is a peer by default: dense, critical rather than agreeable, and it will tell you when your idea is worse than the alternative. If you want an agent that says yes, this is not it. The posture holds across the session; when the problem calls for another one, Chiron says so and you choose.
 
@@ -62,6 +68,8 @@ All five are in the session's context before the first reply. Each is also a ski
 **Prosopon** — `prosopon@tekton`. A method of the persona as an object, grafted on Kyklos: at the Position of a persona's cycle, six questions to settle — its end, its use, its posture, what it mobilises, how it is recognised, how it is tried. Chiron is forged with it.
 
 ## What moved
+
+**All five plugins — OpenCode, beside Claude Code and Antigravity.** Each plugin now installs under OpenCode too, from the same folder: Chiron 0.0.16, Kyklos 0.0.4, Kairos 0.0.6, Agora 0.0.13, Prosopon 0.0.3. Nothing changes under the other two systems, and nothing to do on your side. Under OpenCode a plugin is code: each one carries the same small module, which registers its skills under `<plugin>:<skill>`. Chiron and its five grammars are added to the system prompt at every request — so they stay present through a compaction, at the price of being sent at every turn. Kairos's guardian is registered as a subagent. One thing OpenCode does not do: it reads `~/.claude/CLAUDE.md`, but does not resolve an `@` import in it — a profile wired that way does not arrive; add its path to `instructions` in your OpenCode configuration.
 
 **All five plugins — Antigravity, beside Claude Code.** Each plugin now installs under Antigravity too, from the same folder: Chiron 0.0.15, Kyklos 0.0.3, Kairos 0.0.5, Agora 0.0.12, Prosopon 0.0.2. Nothing changes under Claude Code, and nothing to do on your side. Under Antigravity, Chiron is carried by an always-loaded rule, so it stays present through a compaction; its grammars, injected at session start, do not — Chiron loads them again as skills when it needs them. Kairos's guardian is dispatched only: Antigravity refuses it as the agent of a session.
 
@@ -92,6 +100,17 @@ agy plugin install https://github.com/ChristianLemer/tekton/tree/beta/<plugin>  
 ```
 
 Installed this way, a plugin is active in every project. For one project only, copy the plugin's folder into that project's `.agents/plugins/<plugin>/` instead; its skills then answer to their bare name. **To update, run the same command again**: Antigravity announces no new version, and installing over a plugin replaces it. It keeps one copy per plugin, so the last channel installed is the one you have.
+
+**Under OpenCode the channel is the branch in the line.** One line per plugin, in `plugins`:
+
+```json
+{ "plugins": [
+  "git+https://github.com/ChristianLemer/tekton#main::path:<plugin>",
+  "git+https://github.com/ChristianLemer/tekton#beta::path:<plugin>"
+] }
+```
+
+The first is stable — to all; the second, trial — to a few: keep one. In `~/.config/opencode/opencode.json` the plugin is active in every project; in a project's own `opencode.json`, in that project only. A project disables a plugin installed for the user with `"-<plugin>"` in its `plugins`. **Nothing to do to update**: OpenCode follows the branch, and serves a new version at the second launch after it moves.
 
 **Under Claude Code, install one channel or the other.** Should both be enabled, the one that serves all steps back in favour of the trial one, and says so at session start — but a second copy of every component still weighs on the session. Pick one.
 
