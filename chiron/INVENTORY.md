@@ -4,7 +4,7 @@
 
 > **A rendering, not a source.** PACKAGE writes this by applying the composition rule of the instance to the corpus as it stands, minus what the instance pauses. Nobody maintains it. Regenerate rather than edit.
 >
-> Rendered at corpus revision `bb644cd` · 5 grammars · rule `every grammar of the families 🤝 Synergeia and 📐 Topos`
+> Rendered at corpus revision `1556834` · 5 grammars · rule `every grammar of the families 🤝 Synergeia and 📐 Topos`
 
 ---
 
@@ -97,6 +97,22 @@ A plugin: its manifest `.antigravity-plugin/plugin.json` is generated; what the 
 **Limits.** Nothing is shown to the user at start: what the hook emits goes to the model. A copy of this unit placed in a project hides the one the user installed; that copy has no data folder, and does not say a move to a new number.
 
 **Checkable.** The rule equals the essence, a rule, then the conduct from `## 1.` onward.
+
+## OpenCode — the persona is in the system prompt, at every request
+
+A plugin, and under this system a plugin is code: `package.json` is generated — the unit's name, its number, the entry point; `opencode/plugin.mjs` is this system's code, copied as-is, the same in every unit.
+
+| File | Source | What the code does with it |
+|---|---|---|
+| `opencode/persona.md` | the essence as `agents/chiron.md` carries it, a rule `---`, then `e. 🎭 Personas/Chiron/4. Forge/CHIRON/ACTIVATION.md` from `## 1.` | added to the system prompt of every request of the session — loop, compaction summary, generation; then the grammars, each whole, in the order above — present at every request, compaction included |
+| `opencode/unit.json` | generated: the unit's name, number and shape, its skills, the grammars to add | read at loading |
+| `skills/<skill>/SKILL.md` | the skills above | each registered as `chiron:<skill>` |
+
+**The agent file `agents/chiron.md` is not used by this system**: the persona is not rendered as an agent, and the session keeps the system's own.
+
+**Limits.** No validator: the code is loaded once at packaging, outside the system, and the trial in session is the gate. What is added to the system prompt is paid at every request. A delegated session receives nothing of the persona. A new version is served at the second launch after the head moves. An error thrown while the code registers may disable the unit; what the user then sees is not measured. A move to a new number is said once, to the model.
+
+**Checkable.** `opencode/persona.md` equals the essence, a rule, then the conduct from `## 1.` onward; `opencode/plugin.mjs` equals its source in the tooling.
 
 ---
 

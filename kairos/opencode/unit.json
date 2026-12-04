@@ -1,0 +1,9 @@
+{
+  "unit": "kairos",
+  "version": "0.0.6",
+  "shape": "guardian",
+  "skills": [
+    "kairos"
+  ],
+  "guardian": "kairos"
+}

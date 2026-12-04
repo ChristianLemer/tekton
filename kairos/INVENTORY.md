@@ -4,7 +4,7 @@
 
 > **A rendering, not a source.** PACKAGE writes this from the instance and the deliverable as they stand. Regenerate rather than edit.
 >
-> Rendered at corpus revision `bb644cd` · one method and its guardian · composition by list: Kairos
+> Rendered at corpus revision `1556834` · one method and its guardian · composition by list: Kairos
 
 ---
 
@@ -46,6 +46,12 @@ Its manifest `.claude-plugin/plugin.json` is generated. No agent setting, no hoo
 Its manifest `.antigravity-plugin/plugin.json` is generated. No rule, no hook.
 
 **The agent file carries one line for this system** — `mainAgent: false`: the guardian is offered among the subagents and refused as the session's agent. The file minus this line is the one every system reads.
+
+## OpenCode — the guardian is registered as a subagent
+
+Under this system a plugin is code: `package.json` is generated; `opencode/plugin.mjs` is this system's code, copied as-is; `opencode/unit.json` tells it what the unit carries. The skill is registered as `kairos:kairos`. The agent file `agents/kairos.md` is read as every system reads it — its description, and its body as the agent's prompt — and registered as the agent `kairos`, in mode `subagent`: dispatchable, not offered to hold the session. Nothing is added to the system prompt.
+
+**Limits.** No validator: the code is loaded once at packaging, outside the system. The tools an agent file names for another system are not read. A new version is served at the second launch after the head moves. An error thrown while the code registers may disable the unit; what the user then sees is not measured. A move to a new number is not said.
 
 ---
 

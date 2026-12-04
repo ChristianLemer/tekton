@@ -1,0 +1,21 @@
+{
+  "name": "agora",
+  "version": "0.0.13",
+  "description": "Agora — the guardian of the whole. Keeps a living corpus coherent from a piece's birth to its consumer: an instance file declares what leaves, every exit reviews it with the user; six gestures, one file per target system.",
+  "exports": {
+    ".": "./opencode/plugin.mjs"
+  },
+  "author": {
+    "name": "Christian Lemer",
+    "url": "https://github.com/ChristianLemer"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/ChristianLemer/tekton",
+  "repository": "https://github.com/ChristianLemer/tekton",
+  "keywords": [
+    "corpus",
+    "publishing",
+    "packaging",
+    "plugins"
+  ]
+}

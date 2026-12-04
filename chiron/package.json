@@ -1,0 +1,22 @@
+{
+  "name": "chiron",
+  "version": "0.0.16",
+  "description": "Chiron — the methodological companion of the tekton corpus: a peer persona that holds the session and carries five grammars (Kentauros, Dialektikē, Genesis, Praxis, Aisthesis) as skills. For work on methods, workspaces and the gestures that animate them.",
+  "exports": {
+    ".": "./opencode/plugin.mjs"
+  },
+  "author": {
+    "name": "Christian Lemer",
+    "url": "https://github.com/ChristianLemer"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/ChristianLemer/tekton",
+  "repository": "https://github.com/ChristianLemer/tekton",
+  "keywords": [
+    "methodology",
+    "collaboration",
+    "persona",
+    "workspace",
+    "grammars"
+  ]
+}

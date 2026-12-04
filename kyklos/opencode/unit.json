@@ -1,0 +1,10 @@
+{
+  "unit": "kyklos",
+  "version": "0.0.4",
+  "shape": "method",
+  "skills": [
+    "organon",
+    "anabasis",
+    "elasis"
+  ]
+}
