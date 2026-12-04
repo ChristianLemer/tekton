@@ -1,6 +1,6 @@
 # PACKAGE
 
-Assemble, for one system, the units and everything the destination holds — from the instance and the pieces' deliverables.
+Assemble, for the systems each unit targets, the units and everything the destination holds — from the instance and the pieces' deliverables.
 
 ## Intention
 
@@ -16,14 +16,14 @@ Turn deliverables into a unit a system can install — inspectable in the appara
 
 - The instance (`MANIFEST.md`, at the head of the corpus's place) — the folders of the pieces and of the apparatus, units and their channels, composition, pauses, movements, the files it names for the destination, **and the review trace**
 - The revision identifier of the corpus
-- The system file for the unit's target, in Agora's `SYSTEMS/` — rendering of natures, metadata keys, declared transformations, limits, where the number lives, the validator
+- The file of each system the unit targets, in Agora's `SYSTEMS/` — rendering of natures, metadata keys, declared transformations, limits, where the number lives, the validator
 - Each piece in scope: its README (nature), its deliverable with its presentation (`ABOUT.md`), read where the method it follows puts its product
-- The readings file of each system the units target, at the head of the corpus's place — what the corpus has read for that system
+- The readings file, `readings.json`, at the head of the corpus's place — what the corpus has read for its units, once for every system
 - What is currently in service at the destination — its number, read there
 
 ## Output
 
-The unit, assembled in the apparatus (`<apparatus>/<unit>/`), with its **inventory**: what it carries, from which deliverable, through which transformation, in which order, and what it excludes. Beside the units, what the destination holds besides them, generated or copied as the system file says: the catalogue of each channel, the files the instance names. The apparatus is then the complete image of the destination. Not yet shipped — DEPLOY carries it.
+The unit, assembled in the apparatus (`<apparatus>/<unit>/`), with its **inventory** — one for the unit, whatever the number of systems it targets: what it carries, from which deliverable, through which transformation, in which order, what it excludes, and, under a heading for each system, what that system does with the unit and what it cannot execute. Beside the units, what the destination holds besides them, generated or copied as the system files say: the catalogue of each channel, for a system that reads one, the files the instance names. The apparatus is then the complete image of the destination. Not yet shipped — DEPLOY carries it.
 
 ## Sequence
 
@@ -32,13 +32,13 @@ The unit, assembled in the apparatus (`<apparatus>/<unit>/`), with its **invento
 3. **Package only what the review confirmed.** Every version that would leave has a channel the user confirmed at review. A version the review did not see — delivered after it, or never proposed — **stops**: back to REVIEW. Neither refuse by default nor ship in silence.
 4. **Check fitness** — QUALIFY on the pieces in scope. **Stop if a piece fails**: see guardrails.
 5. **Check non-collision.** No two units may claim the same name, nor overlap so much that a consumer cannot tell them apart. This requires seeing all units at once — it is why a piece cannot package itself.
-6. **Select from each deliverable** what the system file says the piece's nature becomes. A unit is not a copy of a deliverable: it takes what the system consumes — usually the main document and what the system has a place for — and leaves the rest in the workshop.
-7. **Derive the metadata** from the presentation the deliverable already carries, by the mapping the system file states. Compress if the system demands density; never write here from scratch. The reading belongs to the corpus: keep it in the system's readings file, at the head of the corpus's place, in the form the system file gives — never beside the tooling. If the presentation is missing, the deliverable is incomplete: back to step 4.
+6. **Select from each deliverable** what the system files say the piece's nature becomes. What every targeted system reads alike is written once; each system then adds only its own files to the same unit. A unit is not a copy of a deliverable: it takes what the system consumes — usually the main document and what the system has a place for — and leaves the rest in the workshop.
+7. **Derive the metadata** from the presentation the deliverable already carries, by the mapping the system file states. Compress if the system demands density; never write here from scratch. The reading belongs to the corpus: keep it in the readings file, at the head of the corpus's place, in the form the method's detail gives — never beside the tooling. If the presentation is missing, the deliverable is incomplete: back to step 4.
 8. **Apply the declared transformations, and no other.** The system file lists what rendering may change — an address shift, a frontmatter added. Anything else that differs between deliverable and unit is substance born at the target: it goes back **up** to the deliverable, never in.
-9. **Assemble** according to the system file: hierarchy, manifest, activation channel; the unit's order is the instance's **Reading order** restricted to its selection — a selected piece it does not place **stops**, and so do two units of one destination that each add a persona holding the main thread. Generate what is integrally derivable — a manifest from the inventory, each channel's catalogue from the instance's units and the units' manifests. Copy the files the instance names for the destination. Nothing at the destination may be left without a source here.
-10. **Check the limits** the system file states — payload ceilings, character sets. A limit exceeded is a composition finding for REVIEW, not something to squeeze past here. A skill past the re-attach ceiling is reported with its measure, named for the piece's cycle — not cut, not refused: where its head ends is a decision of frequency, and the cycle makes it. For a carrier, the sum of its grammars' cost on invoke and the margin left in the re-attach budget are always reported, even when no skill passes its own ceiling: which grammars it takes is REVIEW's to read, where each head ends each piece's cycle's.
-11. **Check the number.** Compare the unit's content to what is in service at the destination. Content changed under an unchanged number: **stop** — the level (patch, minor, major) is the user's judgment, by what the consumer *reads*, not by what moved. Set the number in the one place the system file names.
-12. **Validate** with the system's validator, which must pass **without warnings** — a warning is exactly what this step exists to catch.
+9. **Assemble** according to the system file: hierarchy, manifest, activation channel; the unit's order is the instance's **Reading order** restricted to its selection — a selected piece it does not place **stops**, and so does a persona whose composition does not say whether it holds the main thread. Generate what is integrally derivable — a manifest from the inventory, each channel's catalogue, for a system that reads one, from the instance's units and the units' manifests. Copy the files the instance names for the destination. Nothing at the destination may be left without a source here.
+10. **Check the limits** each system file states — payload ceilings, character sets — each system's part reporting its own. A limit exceeded is a composition finding for REVIEW, not something to squeeze past here. A skill past the re-attach ceiling is reported with its measure, named for the piece's cycle — not cut, not refused: where its head ends is a decision of frequency, and the cycle makes it. For a carrier, the sum of its grammars' cost on invoke and the margin left in the re-attach budget are always reported, even when no skill passes its own ceiling: which grammars it takes is REVIEW's to read, where each head ends each piece's cycle's.
+11. **Check the number.** Compare the unit's content to what is in service at the destination. Content changed under an unchanged number: **stop** — the level (patch, minor, major) is the user's judgment, by what the consumer *reads*, not by what moved. Set the number in the one place each system file names — one number for the unit, the same in each.
+12. **Validate** with the validator of each system the unit targets, each of which must pass **without warnings** — a warning is exactly what this step exists to catch.
 13. **Embark the movements** the instance records, in the form the system file gives, so the carrier can tell the consumer once.
 14. **Write the inventory** and leave the result in the apparatus. The intermediate is the point: it is what makes the transformation auditable before it reaches anyone.
 

@@ -19,7 +19,7 @@ The written state of the whole is not the true state. Before anything leaves, pr
 - The trace of what was done for each piece: its deliverable accepted or not (version control — the deliverable on the main line, the tag set at its delivery), and the version each channel serves (the destination, read as the system file says)
 - The revision identifier of the corpus
 - What the deliverables say of their neighbours — a section of dependencies, a relation to another piece, a citation — and the corpus's topology where it keeps one
-- For each unit, the system file it targets (limits that composition must respect)
+- For each unit, the file of each system it targets (limits that composition must respect)
 
 ## Output
 
@@ -35,9 +35,9 @@ The written state of the whole is not the true state. Before anything leaves, pr
 4. **Show, then ask.** Present the instance as it reads, then each difference, one at a time: *this piece is now designated by the rule and has an accepted deliverable — does it go out? This one is designated and has none yet — still being designed, confirm? This one is paused — does the reason still hold? This one has no declaration — ask its author, or decide anyway?* The user answers; this gesture writes.
 5. **Propose how far each version goes.** For every version that would leave, say what the trace reads and where you would send it: a new version, to a few first; a version already served to a few and unchanged since, ask whether it goes to all. The user follows or corrects — a minimal change may go straight to all, a simple-looking one may stay on trial. The answer holds for this version; it is a proposal with a reasonable default, not a rule.
 6. **Analyse how the pieces combine, and give the opinion.** For every piece some unit reads together with others, read what its deliverable says of its neighbours and tell two relations apart: what it **presupposes** — it cannot be understood without the other — and what it **frames** — it serves the other as a lens without presupposing it. Propose **Reading order**: the pieces that frame first, then each after what it presupposes. Flag every unit whose selection takes a piece without what that piece presupposes. Say an inference as an inference — where a deliverable says nothing, the relation is read in what it does, not declared. The user confirms or corrects; then write the list. A piece selected and not placed would stop PACKAGE.
-7. **Check who holds the main thread.** At most one unit per destination adds a persona that holds the main thread — its essence injected at session start; the others are dispatched beside it. Two claims are shown and decided here — the system would keep one in silence.
+7. **Say who holds the main thread.** For every unit that adds a persona, the composition says whether it holds the main thread — present from the first reply — or not. Write it where it is missing: a persona whose composition does not say stops PACKAGE.
 8. **Record movements.** Where the user confirms that something moved between pieces — a section that left one grammar for another, a method retired — write it under **Movements**: what, from, to, retired. Erase entries whose delivery a previous review already followed.
-9. **Check the limits.** With the composition confirmed, does any unit exceed a limit its system file states — a payload ceiling, a count? Show it; the answer is a composition decision, not a packaging trick.
+9. **Check the limits.** With the composition confirmed, does any unit exceed a limit the file of a system it targets states — a payload ceiling, a count? Show it; the answer is a composition decision, not a packaging trick.
 10. **Set the trace.** Write the current revision under **Last review**. From here until the corpus moves again, PACKAGE may run.
 
 ## Guardrails

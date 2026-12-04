@@ -4,14 +4,22 @@
 
 Most thinking about working with an AI ends up as an article you read once and forget. Tekton packages it instead: install a plugin, and the agent actually works that way — from its first message, in every session, without being reminded.
 
-Five plugins. **Chiron** is the one to start with.
+Five plugins, for two systems: **Claude Code** and **Antigravity**. **Chiron** is the one to start with.
+
+Under Claude Code:
 
 ```
 /plugin marketplace add ChristianLemer/tekton
 /plugin install chiron@tekton
 ```
 
-Restart, and the session opens with Chiron's card — the version it runs and the channel it came from, then a greeting in its own voice and an offer derived from what is actually loaded. Not an assistant waiting for instructions: a peer that already knows how it works with you.
+Under Antigravity:
+
+```
+agy plugin install https://github.com/ChristianLemer/tekton/tree/main/chiron
+```
+
+Start a new session. Under Claude Code it opens with Chiron's card — the version it runs and the channel it came from —, then a greeting in its own voice and an offer derived from what is actually loaded. Under Antigravity nothing is displayed at start: say hello, and Chiron answers under its own name. Either way, not an assistant waiting for instructions: a peer that already knows how it works with you.
 
 ---
 
@@ -39,7 +47,7 @@ It carries five grammars, in the order the corpus reads them — each one presup
 | 4 | **Praxis** | Workspaces that act. A gesture has an anatomy; naming it beats remembering it. Impossible without Genesis. |
 | 5 | **Aisthesis** | Readability. Density, rhythm, and when prose beats a table. After the two before it. |
 
-None is injected at session start: each is a skill, present by its description from the first reply and loaded whole when its moment comes. Each is also a skill you can pull up on its own — `/chiron:genesis` — whether or not you want the full companion.
+All five are in the session's context before the first reply. Each is also a skill you can pull up on its own — `/chiron:genesis` under Claude Code, `chiron:genesis` under Antigravity — whether or not you want the full companion.
 
 **The posture is the point.** Chiron is a peer by default: dense, critical rather than agreeable, and it will tell you when your idea is worse than the alternative. If you want an agent that says yes, this is not it. The posture holds across the session; when the problem calls for another one, Chiron says so and you choose.
 
@@ -54,6 +62,8 @@ None is injected at session start: each is a skill, present by its description f
 **Prosopon** — `prosopon@tekton`. A method of the persona as an object, grafted on Kyklos: at the Position of a persona's cycle, six questions to settle — its end, its use, its posture, what it mobilises, how it is recognised, how it is tried. Chiron is forged with it.
 
 ## What moved
+
+**All five plugins — Antigravity, beside Claude Code.** Each plugin now installs under Antigravity too, from the same folder: Chiron 0.0.15, Kyklos 0.0.3, Kairos 0.0.5, Agora 0.0.12, Prosopon 0.0.2. Nothing changes under Claude Code, and nothing to do on your side. Under Antigravity, Chiron is carried by an always-loaded rule, so it stays present through a compaction; its grammars, injected at session start, do not — Chiron loads them again as skills when it needs them. Kairos's guardian is dispatched only: Antigravity refuses it as the agent of a session.
 
 **Chiron 0.0.14 — no more warning at launch.** Claude Code used to tell you, at every start, that Chiron *"set this session's agent"* and that this would stop working. Chiron now arrives the same way its grammars do — at session start, before the first reply — so the warning is gone and nothing will break when the system drops that setting. Nothing to do on your side. If you set `"agent": "chiron:chiron"` yourself, it keeps working, and Chiron is not loaded twice. Installed from both channels at once, the copy that serves all now stays fully silent for the one on trial.
 
@@ -70,13 +80,22 @@ Stable is published from `main` as the `tekton` marketplace; trial from `beta` a
 /plugin marketplace add ChristianLemer/tekton#beta         # trial — to a few
 ```
 
-Both clients take the `#ref` suffix and record the branch. Two marketplaces rather than two entries in one, because a catalogue's plugin paths are relative to its own repository.
+Both Claude Code clients take the `#ref` suffix and record the branch. Two marketplaces rather than two entries in one, because a catalogue's plugin paths are relative to its own repository.
 
 The plugin is called `chiron` in both catalogues, and the **version is the same number on both**: a version goes to a few first, then to all once it has held. The channel is not in the number — the session card reads it from where the plugin was installed: `v0.0.11 @tekton-beta`, `v0.0.11 @tekton`.
 
-**Install one channel or the other.** Should both be enabled, the one that serves all steps back in favour of the trial one, and says so at session start — but a second copy of every component still weighs on the session. Pick one.
+**Under Antigravity there is no marketplace: the channel is the branch in the address.** One command per plugin — `chiron`, `kyklos`, `kairos`, `agora`, `prosopon`:
 
-**Maintaining the channels.** A channel only moves when a plugin's `version` changes — the clients resolve by version, not by commit, so a push without a bump delivers nothing. Promotion is the same packages, on the other head: nothing is rebuilt between trial and stable.
+```
+agy plugin install https://github.com/ChristianLemer/tekton/tree/main/<plugin>     # stable — to all
+agy plugin install https://github.com/ChristianLemer/tekton/tree/beta/<plugin>     # trial — to a few
+```
+
+Installed this way, a plugin is active in every project. For one project only, copy the plugin's folder into that project's `.agents/plugins/<plugin>/` instead; its skills then answer to their bare name. **To update, run the same command again**: Antigravity announces no new version, and installing over a plugin replaces it. It keeps one copy per plugin, so the last channel installed is the one you have.
+
+**Under Claude Code, install one channel or the other.** Should both be enabled, the one that serves all steps back in favour of the trial one, and says so at session start — but a second copy of every component still weighs on the session. Pick one.
+
+**Maintaining the channels.** A channel only moves when a plugin's `version` changes — the Claude Code clients resolve by version, not by commit, so a push without a bump delivers nothing. Promotion is the same packages, on the other head: nothing is rebuilt between trial and stable.
 
 ## Contributing
 

@@ -7,6 +7,8 @@ skills:
   - chiron:genesis
   - chiron:praxis
   - chiron:aisthesis
+mainAgent: false
+subagent: false
 ---
 
 # Chiron

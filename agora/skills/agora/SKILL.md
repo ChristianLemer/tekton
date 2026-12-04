@@ -52,7 +52,7 @@ What is known at one tier is written at that tier, once. Agora crosses the tiers
 | Tier | What it is | What it writes | Who writes |
 |---|---|---|---|
 | **the method** | Agora's deliverable — this one, generic | the form of an instance, the gestures, the instruction to pieces, and one file per target system | Agora |
-| **the instance** | Agora applied to one corpus — `MANIFEST.md`, at the head of the corpus's place | the units that leave, each one's composition by rule or by list, the target system and its channels, the pauses, the record of movements, the review trace | whoever assembles the corpus |
+| **the instance** | Agora applied to one corpus — `MANIFEST.md`, at the head of the corpus's place | the units that leave, each one's composition by rule or by list, the systems each targets, the channels of its destination, the pauses, the record of movements, the review trace | whoever assembles the corpus |
 | **the piece** | the cycle of one artifact | its nature, the method it follows, its conditions of application, its presentation, the inventory of its deliverable | the piece's author, through its cycle |
 
 **Maturity has no tier: it has a gesture** — read in the trace of what was done for the piece, confirmed aloud when something leaves. Only the pause is written. The split and the maturity rule in full: [references/method.md](references/method.md).
@@ -64,7 +64,7 @@ Agora prescribes what is inside the folder it is given, and nothing outside it:
 ```
 <the folder you are given>/
 ├── MANIFEST.md     ← the instance: what leaves, in which units, for where
-├── <system>.json   ← what the corpus has read for a system — one per system file its units target
+├── readings.json   ← what the corpus has read for its units, once for every system
 ├── 0. Colophon/    ← what the destination receives that derives from no piece
 ├── 1. Corpus/      ← the pieces, arranged in places
 └── 2. Apparatus/   ← the product of the corpus: one folder per unit
@@ -78,9 +78,9 @@ A corpus kept by Agora has one file at the head of its place, `MANIFEST.md`, in 
 
 | Section | Says | Regime |
 |---|---|---|
-| **Units** | the folders of the pieces and of the apparatus; each installable whole: name, system, destination; and per destination, its channels — catalogue name, served to a few or to all | declared |
+| **Units** | the folders of the pieces and of the apparatus; each installable whole: name, the systems it targets, destination; and per destination, its channels — the head that carries each, served to a few or to all, and its catalogue name for a system that reads one | declared |
 | **Reading order** | the order in which pieces are read together, once for the whole corpus — the logic of their combination. A unit's order is this one restricted to its selection, derived and written nowhere | decided — read in the topology, revalidated when a piece enters it |
-| **Composition** | per unit, a rule *or* a list, and what the unit adds — at most one unit per destination adds a persona that holds the main thread | rule derived; list and additions decided |
+| **Composition** | per unit, a rule *or* a list, and what the unit adds — for a persona, whether it holds the main thread | rule derived; list and additions decided |
 | **Pauses** | pieces the rules designate and the whole holds back, and why. A piece with no accepted deliverable is not listed: the trace says it already | decided — revalidated at each review |
 | **Movements** | what left which piece for where, what is retired | decided — written when confirmed, erased once delivered |
 | **Last review** | the corpus revision at the last REVIEW | what PACKAGE requires |

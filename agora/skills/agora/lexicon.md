@@ -58,7 +58,7 @@ Multilingual lexicon for Agora.
 | belonging | appartenance | pertenencia | przynależność |
 | pause | pause | pausa | wstrzymanie |
 | channel | canal | canal | kanał |
-| head (of a catalog) | tête (d'un catalogue) | cabeza (de un catálogo) | głowa (katalogu) |
+| head (of a destination) | tête (d'une destination) | cabeza (de un destino) | głowa (miejsca docelowego) |
 | trace | trace | traza | ślad |
 | destination file | fichier de destination | archivo de destino | plik docelowy |
 | home page | page d'accueil | página de inicio | strona główna |

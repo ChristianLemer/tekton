@@ -1,6 +1,7 @@
 ---
 name: kairos
 description: 'Use when a workspace has declared Kairos and its attention state must be held alive rather than consulted — partitions, calibration, balance, inflections, backlog, journal, allocation; when one of the nine gestures is due, six of which the guardian initiates without being asked: Groom, Allocate, Calibrate, Let-go, Introspect, Weekly Review; when a bounded gesture can be dispatched to a subagent, or extended attention work calls for the guardian as the main-thread persona. Inherits the Peer posture; signature, the hourglass. Not for a single project''s tasks, not for scheduling, and not in a workspace that has not declared it.'
+mainAgent: false
 ---
 
 # Kairos

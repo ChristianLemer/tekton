@@ -22,12 +22,12 @@ Surface the gap between what a piece declares and what it actually carries, and 
 
 | What you compare against | Where it lives |
 |---|---|
-| what leaves, in which unit, for which system; what is paused | the instance, at the head of the corpus's place |
+| what leaves, in which unit, for which systems; what is paused | the instance, at the head of the corpus's place |
 | that the corpus is kept, and where its place is | the workspace's README, and its agent instructions as the system file's *threshold* names them |
 | what a piece declares — nature, source method, conditions of application | the piece's own README |
 | which artifacts compose a deliverable, and where they go | the level that equips the forge, inside the piece's own cycle |
 | the anatomy of each artifact | the **source method** the piece declares it follows |
-| what a nature becomes in the target system, the system's limits, its threshold | the system file, in Agora's `SYSTEMS/` |
+| what a nature becomes in each target system, that system's limits, its threshold | its system file, in Agora's `SYSTEMS/` |
 | the language of the published layer, the forbidden classes of identifier | the house conventions of the corpus |
 
 Anything whose home is not in this table is out of reach. Say so; do not conclude.
