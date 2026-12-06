@@ -29,8 +29,8 @@ Under Grok Build, install the plugin, then copy Chiron's rule into your folder o
 
 ```
 grok plugin install ChristianLemer/tekton@main#chiron --trust
-grok plugin details chiron        # says where the plugin was installed
-cp <that path>/grok/rules/chiron.md ~/.grok/rules/
+grok plugin details chiron        # its `path:` line says where it was installed
+cp <that path>/chiron/grok/rules/chiron.md ~/.grok/rules/
 ```
 
 Start a new session. Under Claude Code it opens with Chiron's card — the version it runs and the channel it came from —, then a greeting in its own voice and an offer derived from what is actually loaded. Under Antigravity, OpenCode and Grok Build nothing is displayed at start: say hello, and Chiron answers under its own name. Either way, not an assistant waiting for instructions: a peer that already knows how it works with you.
