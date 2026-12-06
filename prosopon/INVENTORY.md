@@ -4,7 +4,7 @@
 
 > **A rendering, not a source.** PACKAGE writes this from the instance and the deliverable as they stand. Regenerate rather than edit.
 >
-> Rendered at corpus revision `1556834` · one method, one skill · composition by list: Prosopon
+> Rendered at corpus revision `c84ea5e` · one method, one skill · composition by list: Prosopon
 
 ---
 
@@ -44,6 +44,12 @@ Its manifest `.antigravity-plugin/plugin.json` is generated. Nothing else is add
 Under this system a plugin is code: `package.json` is generated — the unit's name, its number, the entry point; `opencode/plugin.mjs` is this system's code, copied as-is, the same in every unit; `opencode/unit.json` tells it what the unit carries. Each skill is registered as `prosopon:<skill>`. Nothing is added to the system prompt, and no agent is registered.
 
 **Limits.** No validator: the code is loaded once at packaging, outside the system. A new version is served at the second launch after the head moves. An error thrown while the code registers may disable the unit; what the user then sees is not measured. A move to a new number is not said.
+
+## Grok Build — a plugin of bare skills
+
+Its manifest `.grok-plugin/plugin.json` is generated, and comes before another system's in the same unit; it declares no hook. Nothing else is added: no rule, no agent. Each skill is listed under its bare name — the unit's name shows only in its path, and as a prefix when two skills collide.
+
+**Limits.** In the model's list a skill's description is cut near 400 characters. A move to a new number is not said.
 
 ---
 

@@ -4,7 +4,7 @@
 
 Most thinking about working with an AI ends up as an article you read once and forget. Tekton packages it instead: install a plugin, and the agent actually works that way — from its first message, in every session, without being reminded.
 
-Five plugins, for three systems: **Claude Code**, **Antigravity** and **OpenCode**. **Chiron** is the one to start with.
+Five plugins, for four systems: **Claude Code**, **Antigravity**, **OpenCode** and **Grok Build**. **Chiron** is the one to start with.
 
 Under Claude Code:
 
@@ -25,7 +25,15 @@ Under OpenCode, one line in the `plugins` of your configuration — `~/.config/o
 { "plugins": ["git+https://github.com/ChristianLemer/tekton#main::path:chiron"] }
 ```
 
-Start a new session. Under Claude Code it opens with Chiron's card — the version it runs and the channel it came from —, then a greeting in its own voice and an offer derived from what is actually loaded. Under Antigravity and OpenCode nothing is displayed at start: say hello, and Chiron answers under its own name. Either way, not an assistant waiting for instructions: a peer that already knows how it works with you.
+Under Grok Build, install the plugin, then copy Chiron's rule into your folder of rules — the plugin cannot lay it there itself:
+
+```
+grok plugin install ChristianLemer/tekton@main#chiron --trust
+grok plugin details chiron        # says where the plugin was installed
+cp <that path>/grok/rules/chiron.md ~/.grok/rules/
+```
+
+Start a new session. Under Claude Code it opens with Chiron's card — the version it runs and the channel it came from —, then a greeting in its own voice and an offer derived from what is actually loaded. Under Antigravity, OpenCode and Grok Build nothing is displayed at start: say hello, and Chiron answers under its own name. Either way, not an assistant waiting for instructions: a peer that already knows how it works with you.
 
 ---
 
@@ -53,7 +61,7 @@ It carries five grammars, in the order the corpus reads them — each one presup
 | 4 | **Praxis** | Workspaces that act. A gesture has an anatomy; naming it beats remembering it. Impossible without Genesis. |
 | 5 | **Aisthesis** | Readability. Density, rhythm, and when prose beats a table. After the two before it. |
 
-All five are in the session's context before the first reply. Each is also a skill you can pull up on its own — `/chiron:genesis` under Claude Code, `chiron:genesis` under Antigravity and OpenCode — whether or not you want the full companion.
+All five are in the session's context before the first reply. Each is also a skill you can pull up on its own — `/chiron:genesis` under Claude Code, `chiron:genesis` under Antigravity and OpenCode, `genesis` under Grok Build — whether or not you want the full companion.
 
 **The posture is the point.** Chiron is a peer by default: dense, critical rather than agreeable, and it will tell you when your idea is worse than the alternative. If you want an agent that says yes, this is not it. The posture holds across the session; when the problem calls for another one, Chiron says so and you choose.
 
@@ -68,6 +76,8 @@ All five are in the session's context before the first reply. Each is also a ski
 **Prosopon** — `prosopon@tekton`. A method of the persona as an object, grafted on Kyklos: at the Position of a persona's cycle, six questions to settle — its end, its use, its posture, what it mobilises, how it is recognised, how it is tried. Chiron is forged with it.
 
 ## What moved
+
+**All five plugins — Grok Build, beside Claude Code, Antigravity and OpenCode.** Each plugin now installs under Grok Build too, from the same folder: Chiron 0.0.17, Kyklos 0.0.5, Kairos 0.0.7, Agora 0.0.14, Prosopon 0.0.4. Nothing changes under the other three systems, and nothing to do on your side. Under Grok Build a plugin brings its skills, under their bare name, and nothing at session start: Chiron comes by a rule — its essence, its conduct and its five grammars, whole — that you copy once into `~/.grok/rules/`, and again at every new version. It then opens every session, in every project, and holds through a compaction; without it the session answers under the system's name, and nothing says Chiron is missing. Kairos's guardian is dispatched from an interactive session. Two things Grok Build does not do: its list of skills cuts a description near 400 characters, so what ours say last — when a skill does not serve, and which one takes over — does not reach the model; and it does not resolve an `@` import in `~/.claude/CLAUDE.md` — a profile wired that way does not arrive; lay it in `~/.grok/rules/` as well.
 
 **All five plugins — OpenCode, beside Claude Code and Antigravity.** Each plugin now installs under OpenCode too, from the same folder: Chiron 0.0.16, Kyklos 0.0.4, Kairos 0.0.6, Agora 0.0.13, Prosopon 0.0.3. Nothing changes under the other two systems, and nothing to do on your side. Under OpenCode a plugin is code: each one carries the same small module, which registers its skills under `<plugin>:<skill>`. Chiron and its five grammars are added to the system prompt at every request — so they stay present through a compaction, at the price of being sent at every turn. Kairos's guardian is registered as a subagent. One thing OpenCode does not do: it reads `~/.claude/CLAUDE.md`, but does not resolve an `@` import in it — a profile wired that way does not arrive; add its path to `instructions` in your OpenCode configuration.
 
@@ -111,6 +121,15 @@ Installed this way, a plugin is active in every project. For one project only, c
 ```
 
 The first is stable — to all; the second, trial — to a few: keep one. In `~/.config/opencode/opencode.json` the plugin is active in every project; in a project's own `opencode.json`, in that project only. A project disables a plugin installed for the user with `"-<plugin>"` in its `plugins`. **Nothing to do to update**: OpenCode follows the branch, and serves a new version at the second launch after it moves.
+
+**Under Grok Build the channel is the head in the address.** One command per plugin:
+
+```
+grok plugin install ChristianLemer/tekton@main#<plugin> --trust     # stable — to all
+grok plugin install ChristianLemer/tekton@beta#<plugin> --trust     # trial — to a few
+```
+
+Installed this way, a plugin is active at once, in every project. **To update, run `grok plugin update`** — it follows the head, whether the version number moved or not — **then, for Chiron, copy the rule again**: the one you laid down stays the old one until you do. **To change channel, uninstall, then install from the other head**: `grok plugin uninstall <plugin>` first — installing over an installed plugin is refused.
 
 **Under Claude Code, install one channel or the other.** Should both be enabled, the one that serves all steps back in favour of the trial one, and says so at session start — but a second copy of every component still weighs on the session. Pick one.
 

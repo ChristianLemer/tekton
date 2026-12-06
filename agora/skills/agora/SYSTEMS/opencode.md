@@ -24,7 +24,7 @@ The nine sections answer the same nine questions as every file in `SYSTEMS/`, in
 
 **Nothing depends on a path the system reads by itself.** Removing `package.json` and `opencode/` removes this system, and nothing else. The strict validators of the other systems pass on the unit so augmented (measured).
 
-**No catalog of ours.** A unit is installed by its address: a subfolder, on a head of the destination — `git+<address>#<head>::path:<unit>`, in the `plugins` array of a configuration (measured, from a local repository holding packaged units: the whole subfolder arrives, skills included). **A channel is a head of the destination**; here it is in the line that installs.
+**No catalog of ours.** A unit is installed by its address: a subfolder, on a head of the destination — `git+<address>#<head>::path:<unit>`, in the `plugins` array of a configuration (measured, from a local repository holding packaged units: the whole subfolder arrives, skills included; and, after the units were put into service, from a destination's public address, `git+https://<address>#<head>::path:<unit>` — two packaged units taken on the trial head, the carrier present at the first message under its number). **A channel is a head of the destination**; here it is in the line that installs.
 
 **The installation goes into a cache of the user**, not into the project (measured).
 
@@ -202,7 +202,6 @@ Kept here so that silence is not read as a fact:
 - a persona disowned by the model — seen once, with a probe plugin readable in the project: a dispatched agent found the added text in the folder, called it injected, and the mother session dropped the persona; not seen with a unit installed outside the project;
 - the plugin's storage from one launch to the next, across a reinstallation and a change of number, and the move said once;
 - an error in the code: what the user sees of it, and what stays of the unit;
-- the installation from the destination's public address — only a local repository was tried;
 - where the line of a piece lives: a configuration in a folder between the launch folder and the project's root;
 - two units that are both carriers, in one session;
 - where the agent may write, and what asks for confirmation;

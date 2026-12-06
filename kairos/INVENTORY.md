@@ -4,7 +4,7 @@
 
 > **A rendering, not a source.** PACKAGE writes this from the instance and the deliverable as they stand. Regenerate rather than edit.
 >
-> Rendered at corpus revision `1556834` · one method and its guardian · composition by list: Kairos
+> Rendered at corpus revision `c84ea5e` · one method and its guardian · composition by list: Kairos
 
 ---
 
@@ -52,6 +52,12 @@ Its manifest `.antigravity-plugin/plugin.json` is generated. No rule, no hook.
 Under this system a plugin is code: `package.json` is generated; `opencode/plugin.mjs` is this system's code, copied as-is; `opencode/unit.json` tells it what the unit carries. The skill is registered as `kairos:kairos`. The agent file `agents/kairos.md` is read as every system reads it — its description, and its body as the agent's prompt — and registered as the agent `kairos`, in mode `subagent`: dispatchable, not offered to hold the session. Nothing is added to the system prompt.
 
 **Limits.** No validator: the code is loaded once at packaging, outside the system. The tools an agent file names for another system are not read. A new version is served at the second launch after the head moves. An error thrown while the code registers may disable the unit; what the user then sees is not measured. A move to a new number is not said.
+
+## Grok Build — the guardian is a subagent of the unit
+
+Its manifest `.grok-plugin/plugin.json` is generated, and comes before another system's in the same unit; it declares no hook and leaves the unit's agents in place. The skill is listed under its bare name, `kairos`. The agent file `agents/kairos.md` is the one the common part wrote, untouched; it is offered among the subagents as `kairos:kairos`, dispatchable in an interactive session. A unit cannot set the session's agent.
+
+**Limits.** Outside the interface the dispatch is refused: a turn there cannot ask for approval. No rule, and nothing injected. In the model's list a skill's description is cut near 400 characters. A move to a new number is not said.
 
 ---
 
